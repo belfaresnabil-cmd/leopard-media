@@ -1,5 +1,5 @@
 /* Leopard Eyewear embeds: same look as the kllix home (Navy · Amber), mockup home-v2 */
-:root{color-scheme:only light;--ink:#0b1a39;--sub:#3d4f70;--surf:#eef2f8;--surf2:#dfe8f5;--line:#dde4ee;--acc:#e76816;--on-acc:#0b1a39;
+:root{color-scheme:light dark;--ink:#0b1a39;--sub:#3d4f70;--surf:#eef2f8;--surf2:#dfe8f5;--line:#dde4ee;--acc:#e76816;--on-acc:#0b1a39;
   --f-disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;overflow:hidden}
@@ -146,3 +146,33 @@ figure{margin:0}
 .d .how{grid-template-columns:repeat(3,minmax(0,1fr))}
 .d .shapes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .d .sizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ===== Designed dark version (phones in dark mode): the browser then leaves the page alone ===== */
+@media (prefers-color-scheme: dark){
+  :root{--ink:#ffffff;--sub:#a9b7d4;--line:#24345a;--page:#0b1a39;--card:#13244a;--navy:#0b1a39}
+  html,body{background:var(--page)}
+  body{color:#fff}
+  .swap{background:#eef2f8}
+  .swap .pk{filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+  .badge,.sticker{background:#0b1a39;color:#fff}
+  .play{background:rgba(255,255,255,.92)}.play::before{border-left-color:#0b1a39}
+  .more .swap{background:transparent;border-color:#3a4c75}
+  .band{background:#06102a}
+  .tier{background:var(--card);color:#fff}
+  .tier i{background:#e76816;color:#0b1a39}
+  .tier span{color:var(--sub)}
+  .cta{color:#0b1a39}
+  .celeb figcaption,.mo-cap{background:#0b1a39;color:#fff}
+  .scard{border-color:#3a4c75}
+  .scard:nth-child(1){background:var(--card)}.scard:nth-child(2){background:#1a2e5a}.scard:nth-child(3){background:transparent}
+  .scard:nth-child(4){background:#e76816;color:#0b1a39;border-color:#e76816}
+  .scard:nth-child(4) h3,.scard:nth-child(4) p{color:#0b1a39}
+  .fs-title span{background:#fff;color:#0b1a39}
+  .step{background:transparent;border-color:#3a4c75}
+  .step-h i{background:#fff;color:#0b1a39}
+  .how div,.shape,.sz{background:var(--card)}
+  .shape svg{fill:#13244a;stroke:#ffffff}
+  .pick{background:#eef2f8;color:#0b1a39}
+  .rv img{border-color:var(--line)}
+  .mo-media{background:#13244a}
+}

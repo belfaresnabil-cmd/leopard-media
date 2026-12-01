@@ -51,7 +51,7 @@ SH = [('<ellipse cx="20" cy="24" rx="16" ry="17"/>', 'Rond', 'longueur et largeu
       ('<rect x="9" y="3" width="22" height="42" rx="11"/>', 'Long', 'nettement plus long que large.', 'des verres hauts et larges (44 mm).', [('m12.webp', 'Monaco', M)]),
       ('<path d="M20 3 35 22 20 45 5 22z" stroke-linejoin="round"/>', 'Diamant', 'pommettes larges, front et mâchoire étroits.', 'des formes rondes ou ovales.', [('r-black-blue.webp', 'Rétro', R)])]
 shapes = ''.join(
-    '<div class="shape"><svg viewBox="0 0 40 48" fill="#ffffff" stroke="#0b1a39" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 3.5">%s</svg>'
+    '<div class="shape"><svg viewBox="0 0 40 48" class="shp" fill="#ffffff" stroke="#0b1a39" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 3.5">%s</svg>'
     '<b>%s</b><p>%s</p><p><strong>Ce qui te va :</strong> %s</p>%s</div>'
     % (svg, n, rec, fit, ''.join('<a class="pick" href="%s" target="_top"><img src="img/%s" alt="">%s</a>' % (h, i, t) for i, t, h in picks))
     for svg, n, rec, fit, picks in SH)
