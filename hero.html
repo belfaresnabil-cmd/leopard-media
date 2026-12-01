@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leopard Eyewear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Inter:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b1a39;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.h{position:relative;height:100%;overflow:hidden;background:#0b1a39 url(hero-poster.jpg) center/cover}
+.h video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,26,57,.66),transparent 55%,rgba(11,26,57,.14))}
+.t{position:absolute;inset:auto 0 0;z-index:2;padding:0 14px 20px;color:#fff;text-align:center;display:grid;gap:12px;justify-items:center}
+.eb{font:600 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.92}
+h1{font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;font-weight:800;font-variation-settings:"wdth" 75;font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;line-height:.82;font-size:min(19.5vw,96px)}
+h1 span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+p{font:600 13px/1.3 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.b{display:flex;gap:8px;width:100%;max-width:440px}
+.b a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;font:600 15px/1 Inter,sans-serif;border-radius:99px;text-decoration:none;background:#e76816;color:#0b1a39;transition:transform .2s ease;white-space:nowrap}
+.b a:hover{transform:translateY(-2px)}
+.b a.g{background:#fff;color:#0b1a39}
+@media (min-width:860px){
+  .h{display:grid;grid-template-columns:minmax(0,1fr) min(42%,460px);background:#0b1a39}
+  .h video{position:relative;grid-column:2;grid-row:1}
+  .h::after{display:none}
+  .t{position:relative;inset:auto;grid-column:1;grid-row:1;align-self:center;justify-items:start;text-align:left;padding:48px}
+  h1{font-size:min(10vw,150px)}
+}
+@media (prefers-reduced-motion:reduce){h1 span{animation:none}}
+</style>
+</head>
+<body>
+<div class="h">
+  <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-label="Cinq personnes qui mettent leurs lunettes Leopard"><source src="hero.mp4" type="video/mp4"></video>
+  <div class="t">
+    <span class="eb">Leopard Eyewear</span>
+    <h1><span>Nouvelle</span><span>collection</span></h1>
+    <p>Payez à la livraison · 69 wilayas</p>
+    <div class="b"><a href="https://leopard-eyewear-5495.kllix.net/products" target="_top">Découvrir</a><a class="g" href="https://leopard-eyewear-5495.kllix.net/products/8" target="_top">Offres −34%</a></div>
+  </div>
+</div>
+</body>
+</html>
