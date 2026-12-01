@@ -30,7 +30,7 @@
     if (v) setTimeout(function () { if (!sw.classList.contains('show')) v.pause(); }, 450);
   }
 
-  var hover = window.matchMedia('(hover: hover)').matches;
+  var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var swaps = Array.prototype.slice.call(document.querySelectorAll('.swap[data-worn]'));
   if (hover) {
     swaps.forEach(function (sw) {
@@ -40,20 +40,17 @@
       var v = sw.querySelector('video.on'); if (v) v.preload = 'metadata', load(v);
     });
   } else if ('IntersectionObserver' in window) {
-    // phones: each card shows its worn clip for ~3.5 s every 7 s while on screen, staggered
+    // phones/tablets: when a card is on screen its worn clip plays (~4 s), then the product shot (~2.5 s), looping
     swaps.forEach(function (sw, i) {
-      var t1 = null, t2 = null, on = false;
-      function cycle() { show(sw); t2 = setTimeout(function () { hide(sw); }, 3500); }
+      var t = null, on = false;
+      function showIt() { if (!on) return; show(sw); t = setTimeout(hideIt, 4000); }
+      function hideIt() { hide(sw); if (on) t = setTimeout(showIt, 2500); }
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.isIntersecting && !on) {
-            on = true; load(sw.querySelector('video.on'));
-            t1 = setTimeout(function () { cycle(); t1 = setInterval(cycle, 7000); }, 900 + (i % 4) * 1700);
-          } else if (!e.isIntersecting && on) {
-            on = false; clearTimeout(t1); clearInterval(t1); clearTimeout(t2); hide(sw);
-          }
+          if (e.isIntersecting && !on) { on = true; load(sw.querySelector('video.on')); t = setTimeout(showIt, 300 + (i % 4) * 450); }
+          else if (!e.isIntersecting && on) { on = false; clearTimeout(t); hide(sw); }
         });
-      }, { threshold: 0.5 });
+      }, { threshold: 0.35 });
       io.observe(sw);
     });
   }

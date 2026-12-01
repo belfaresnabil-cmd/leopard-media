@@ -9,16 +9,17 @@ HEAD = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>%s</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="blocks.css?v=1">
+<link rel="stylesheet" href="blocks.css?v=3">
 <script>(function(){var w=innerWidth,d=w>=860;document.documentElement.className=d?'d':'';document.documentElement.style.zoom=w/(d?1200:390)})()</script>
 </head>
 <body>
 '''
-FOOT = '<script src="blocks.js?v=1"></script>\n</body>\n</html>\n'
+FOOT = '<script src="blocks.js?v=3"></script>\n</body>\n</html>\n'
 
 
 def worn(kind, key):

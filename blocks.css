@@ -1,5 +1,5 @@
 /* Leopard Eyewear embeds: same look as the kllix home (Navy · Amber), mockup home-v2 */
-:root{--ink:#0b1a39;--sub:#3d4f70;--surf:#eef2f8;--surf2:#dfe8f5;--line:#dde4ee;--acc:#e76816;--on-acc:#0b1a39;
+:root{color-scheme:only light;--ink:#0b1a39;--sub:#3d4f70;--surf:#eef2f8;--surf2:#dfe8f5;--line:#dde4ee;--acc:#e76816;--on-acc:#0b1a39;
   --f-disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--f-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;overflow:hidden}
