@@ -23,7 +23,7 @@ FOOT = '<script src="blocks.js?v=1"></script>\n</body>\n</html>\n'
 
 def worn(kind, key):
     if kind == 'v':
-        return ('<video class="on" data-src="clips/%s.mp4" poster="clips/%s.jpg" muted playsinline loop preload="none"></video>'
+        return ('<video class="on" data-src="clips/%s.mp4?v=2" poster="clips/%s.jpg?v=2" muted playsinline loop preload="none"></video>'
                 '<span class="play"></span>') % (key, key)
     if kind == 'i':
         return '<img class="on" src="img/%s" alt="" loading="lazy">' % key
@@ -37,7 +37,7 @@ def ccard(name, pk, kind, key, href, badge=''):
             '<div class="cname">%s</div></a>') % (href, dw, b, pk, name, worn(kind, key), name)
 
 
-MW = [('Sunset', 'm12.webp', 'v', 'm-sunset'), ('Leopard / blue', 'm05.webp', 'i', 'worn-m-leopardblue.jpg'),
+MW = [('Sunset', 'm12.webp', 'v', 'm-sunset'), ('Leopard / blue', 'm05.webp', 'v', 'm-leopardblue'),
       ('Transparent / Blue', 'm01.webp', 'v', 'm-transpblue'), ('Black / brown', 'm09.webp', 'v', 'm-blackbrown'),
       ('Black / Blue', 'm03.webp', 'i', 'worn-m-blackblue.jpg'), ('Black / black', 'm06.webp', None, None),
       ('Grey / black', 'm02.webp', None, None), ('Crystal / grey', 'm11.webp', None, None), ('Blue / blue', 'm10.webp', None, None)]
