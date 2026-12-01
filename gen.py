@@ -14,12 +14,12 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="blocks.css?v=3">
-<script>(function(){var w=innerWidth,d=w>=860;document.documentElement.className=d?'d':'';document.documentElement.style.zoom=w/(d?1200:390)})()</script>
+<link rel="stylesheet" href="blocks.css?v=4">
+<script>(function(){var w=innerWidth,d=w>=860;document.documentElement.className=d?'d':'';document.documentElement.style.zoom=d?Math.min(1,w/1200):w/390})()</script>
 </head>
 <body>
 '''
-FOOT = '<script src="blocks.js?v=3"></script>\n</body>\n</html>\n'
+FOOT = '<script src="blocks.js?v=4"></script>\n</body>\n</html>\n'
 
 
 def worn(kind, key):

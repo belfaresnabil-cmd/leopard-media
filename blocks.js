@@ -6,7 +6,7 @@
     var w = window.innerWidth || root.clientWidth;
     var desk = w >= 860, base = desk ? 1200 : 390;
     root.classList.toggle('d', desk);
-    root.style.zoom = (w / base).toString();
+    root.style.zoom = (desk ? Math.min(1, w / 1200) : w / 390).toString();
   }
   fit();
   window.addEventListener('resize', fit);
