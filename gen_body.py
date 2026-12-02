@@ -40,7 +40,7 @@ REVS = [('review.webp', 'WhatsApp · 2e commande', ''), ('rv-mohsen.webp', 'Inst
         ('rv-dm.webp', 'Instagram · Oussama', '')]
 proof = ('<section class="sec"><div class="wrap"><div class="bignum cond">+5 000<small>paires vendues en Algérie</small></div>'
          '<div class="sec-h"><h2 class="cond">Avis clients</h2><span class="sub">Glissez →</span></div></div><div class="row rrow">\n')
-proof += '\n'.join('<figure class="rv%s"><img src="img/%s" alt="Avis client" loading="lazy"><figcaption>%s</figcaption></figure>' % (c, f, cap)
+proof += '\n'.join('<figure class="rv%s"><img src="img/%s?v=2" alt="Avis client" loading="lazy"><figcaption>%s</figcaption></figure>' % (c, f, cap)
                    for f, cap, c in REVS)
 proof += '\n</div></section>\n'
 
