@@ -47,7 +47,8 @@ a{color:inherit;text-decoration:none}
 .ccard .swap .pk{padding:10%}
 .cname{font:800 19px/1 var(--f-disp);font-variation-settings:"wdth" 80;text-transform:uppercase}
 .more .swap{display:grid;place-items:center;text-align:center;padding:14px;background:#fff;border:1.5px dashed #b9c4d6}
-.more .swap span{font-weight:600;font-size:13.5px;line-height:1.4;color:var(--sub)}
+.more .swap span{font-weight:600;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.more .swap span b{color:var(--ink);font-weight:700;white-space:nowrap}
 .d .wall{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}
 .d .wall-h b{font-size:36px}
 .d .cname{font-size:22px}
