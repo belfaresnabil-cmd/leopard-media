@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leopard test couleurs</title>
+<style>
+body{margin:0;background:#fff;color:#0b1a39;font:15px/1.4 system-ui,sans-serif;padding:14px}
+h2{font-size:17px;margin:14px 0 6px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.sw{width:120px;height:46px;border:1px solid #888;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.lab{font-size:13px}
+#ua{font:12px/1.35 monospace;background:#f4f4f4;padding:8px;word-break:break-all}
+.css-w{background:#fff;color:#0b1a39}.css-a{background:#e76816;color:#0b1a39}.css-n{background:#0b1a39;color:#fff}
+.grad-w{background-image:linear-gradient(#fff,#fff);color:#0b1a39}.grad-a{background-image:linear-gradient(#e76816,#e76816);color:#0b1a39}
+.sw img,.sw canvas{width:100%;height:100%;display:block}
+</style></head><body>
+<h2>1. Navigateur</h2>
+<div id="ua"></div>
+<div id="info" class="lab"></div>
+<h2>2. Couleurs (la vraie couleur est écrite à droite)</h2>
+<div class="row"><div class="sw css-w">A</div><span class="lab">A = BLANC (CSS)</span></div>
+<div class="row"><div class="sw css-a">B</div><span class="lab">B = ORANGE (CSS)</span></div>
+<div class="row"><div class="sw css-n">C</div><span class="lab">C = BLEU NUIT (CSS)</span></div>
+<div class="row"><div class="sw grad-w">D</div><span class="lab">D = BLANC (dégradé)</span></div>
+<div class="row"><div class="sw grad-a">E</div><span class="lab">E = ORANGE (dégradé)</span></div>
+<div class="row"><div class="sw"><img id="iw" alt=""></div><span class="lab">F = BLANC (image)</span></div>
+<div class="row"><div class="sw"><img id="ia" alt=""></div><span class="lab">G = ORANGE (image)</span></div>
+<div class="row"><div class="sw"><svg width="120" height="46"><rect width="120" height="46" fill="#e76816"/></svg></div><span class="lab">H = ORANGE (svg)</span></div>
+<div class="row"><div class="sw"><canvas id="cv" width="120" height="46"></canvas></div><span class="lab">I = ORANGE (canvas)</span></div>
+<script>
+document.getElementById('ua').textContent=navigator.userAgent;
+const mq=q=>matchMedia(q).matches;
+document.getElementById('info').textContent='dark='+mq('(prefers-color-scheme: dark)')+' light='+mq('(prefers-color-scheme: light)')+' · in iframe='+(self!==top)+' · w='+innerWidth;
+function png(c){const k=document.createElement('canvas');k.width=k.height=4;const x=k.getContext('2d');x.fillStyle=c;x.fillRect(0,0,4,4);return k.toDataURL('image/png')}
+document.getElementById('iw').src=png('#ffffff');document.getElementById('ia').src=png('#e76816');
+const cx=document.getElementById('cv').getContext('2d');cx.fillStyle='#e76816';cx.fillRect(0,0,120,46);
+</script>
+</body></html>
