@@ -37,7 +37,7 @@ why = '''<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="co
 
 REVS = [('review.webp', 'WhatsApp · 2e commande', ''), ('rv-mohsen.webp', 'Instagram · Mohsen · 3 paires', ''),
         ('rv-adel.webp', 'WhatsApp · Adel', ''), ('rv-B2.webp', 'Instagram · 2 paires', ''), ('rv-B4.webp', 'Messenger', ''),
-        ('rv-dm.webp', 'Instagram · Oussama', ''), ('rv-notif.webp', 'Instagram · cliente', ' note')]
+        ('rv-dm.webp', 'Instagram · Oussama', '')]
 proof = ('<section class="sec"><div class="wrap"><div class="bignum cond">+5 000<small>paires vendues en Algérie</small></div>'
          '<div class="sec-h"><h2 class="cond">Avis clients</h2><span class="sub">Glissez →</span></div></div><div class="row rrow">\n')
 proof += '\n'.join('<figure class="rv%s"><img src="img/%s" alt="Avis client" loading="lazy"><figcaption>%s</figcaption></figure>' % (c, f, cap)

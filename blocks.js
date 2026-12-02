@@ -1,5 +1,5 @@
 // Leopard embeds: fixed design width (390 phone / 1200 computer) scaled to the frame,
-// live prices from prices.json, photo -> worn clip swap (hover on computer, timed in view on phone).
+// live prices from prices.json, photo -> worn clip swap (hover on computer, tap on phone).
 (function () {
   var root = document.documentElement;
   function fit() {
@@ -39,20 +39,27 @@
       card.addEventListener('mouseleave', function () { hide(sw); });
       var v = sw.querySelector('video.on'); if (v) v.preload = 'metadata', load(v);
     });
-  } else if ('IntersectionObserver' in window) {
-    // phones/tablets: when a card is on screen its worn clip plays (~4 s), then the product shot (~2.5 s), looping
-    swaps.forEach(function (sw, i) {
-      var t = null, on = false;
-      function showIt() { if (!on) return; show(sw); t = setTimeout(hideIt, 4000); }
-      function hideIt() { hide(sw); if (on) t = setTimeout(showIt, 2500); }
+  } else {
+    // phones/tablets: nothing plays by itself. 1st tap on a card = play its worn clip; 2nd tap on the same card = open the product.
+    // One clip at a time; a clip stops when scrolled away.
+    var current = null;
+    swaps.forEach(function (sw) {
+      var card = sw.closest('a') || sw;
+      card.addEventListener('click', function (e) {
+        if (sw.classList.contains('show')) return; // already playing: let the link open the product
+        e.preventDefault();
+        if (current && current !== sw) hide(current);
+        show(sw); current = sw;
+      });
+    });
+    if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.isIntersecting && !on) { on = true; load(sw.querySelector('video.on')); t = setTimeout(showIt, 300 + (i % 4) * 450); }
-          else if (!e.isIntersecting && on) { on = false; clearTimeout(t); hide(sw); }
+          if (!e.isIntersecting && e.target.classList.contains('show')) { hide(e.target); if (current === e.target) current = null; }
         });
-      }, { threshold: 0.35 });
-      io.observe(sw);
-    });
+      }, { threshold: 0 });
+      swaps.forEach(function (sw) { io.observe(sw); });
+    }
   }
 
   // autoplay videos (moment): play only while visible
