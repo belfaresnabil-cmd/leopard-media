@@ -30,5 +30,8 @@
       b.addEventListener('click', function () { row.scrollBy({ left: (s === 'l' ? -1 : 1) * row.clientWidth * 0.8, behavior: 'smooth' }); });
       w.appendChild(b);
     });
+    var bl = w.querySelector('.rarr.l'), br = w.querySelector('.rarr.r');
+    function upd() { bl.disabled = row.scrollLeft < 8; br.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; }
+    row.addEventListener('scroll', upd, { passive: true }); setTimeout(upd, 300); upd();
   });
 })();

@@ -93,3 +93,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .igrow:hover .igtrack,.igrow:active .igtrack{animation-play-state:paused}
 @keyframes igm{to{transform:translateX(-50%)}}
 .d .igrow{justify-content:flex-start}
+/* polish 2026-12-03: no light fringe under the navy strip, arrows readable in dark mode, rows line up with the page edge on computer */
+.pcard .ph{background:linear-gradient(#eef2f8 calc(100% - 34px),#0b1a39 0)}
+.d .rarr{color:#0b1a39;border:0;top:calc(50% - 60px)}
+.d .rarr[disabled]{opacity:0;pointer-events:none}
+.d .prow,.d .lrow{scroll-padding-left:max(16px,calc((100% - 1168px)/2))}
