@@ -8,12 +8,12 @@
   if (ar[0]) ar[0].addEventListener('click', function () { go(i - 1); auto(); });
   if (ar[1]) ar[1].addEventListener('click', function () { go(i + 1); auto(); });
 
-  var tabs = document.querySelectorAll('.tabs button'), row = document.querySelector('.prow');
+  var tabs = document.querySelectorAll('.tabs button'), row = document.querySelector('.shop .prow');
   tabs.forEach(function (b) {
     b.addEventListener('click', function () {
       tabs.forEach(function (x) { x.classList.toggle('on', x === b); });
       var f = b.getAttribute('data-f');
-      document.querySelectorAll('.pcard').forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-m') !== f; });
+      row.querySelectorAll('.pcard').forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-m') !== f; });
       if (row) row.scrollLeft = 0;
     });
   });

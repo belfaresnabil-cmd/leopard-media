@@ -12,7 +12,7 @@ RETRO_C = [
     ("Black / Blue", "img/r-black-blue.webp", "clips/r-blackblue", True),
     ("Brown", "img/r-brown-real.webp", "clips/r-brown", False),
     ("Ice / Blue", "img/r-ice-blue.webp", "clips/r-iceblue", False),
-    ("Leopard / Brown", "img/r-leopard-brown.webp", "img/c-momo.webp", False),
+    ("Leopard / Brown", "img/r-leopard-brown.webp", "img/c-momo.webp", True),
     ("Grey", "img/r-grey.webp", "clips/r-grey", False),
     ("Green", "img/r-green.webp", None, False),
     ("Leopard / Black", "img/r-leopard-black.webp", None, False),
@@ -20,10 +20,10 @@ RETRO_C = [
 ]
 MONACO_C = [
     ("Transparent / Blue", "img/m01.webp", "clips/m-transpblue", True),
-    ("Sunset", "img/m12.webp", "clips/m-sunset", False),
-    ("Leopard / blue", "img/m05.webp", "clips/m-leopardblue", False),
-    ("Black / brown", "img/m09.webp", "clips/m-blackbrown", False),
-    ("Black / Blue", "img/m03.webp", "img/worn-m-blackblue.jpg", False),
+    ("Sunset", "img/m12.webp", "clips/m-sunset", True),
+    ("Leopard / blue", "img/m05.webp", "clips/m-leopardblue", True),
+    ("Black / brown", "img/m09.webp", "clips/m-blackbrown", True),
+    ("Black / Blue", "img/m03.webp", "img/worn-m-blackblue.jpg", True),
     ("Black / black", "img/m06.webp", None, False),
     ("Grey / black", "img/m02.webp", None, False),
     ("Crystal / grey", "img/m11.webp", None, False),
@@ -61,6 +61,12 @@ while ri or mi:
     if mi: order.append(("monaco", *mi.pop(0)))
     if ri: order.append(("retro", *ri.pop(0)))
 cards = "\n".join(card(*c) for c in order)
+# best-seller row: owner's list, 2026-12-03 (Rétro "Orange" pending: no store colour of that name)
+RB = {c[0]: c for c in RETRO_C}; MB = {c[0]: c for c in MONACO_C}
+BEST = [("retro", *RB["Black / Black"]), ("monaco", *MB["Transparent / Blue"]), ("retro", *RB["Black / Blue"]),
+        ("monaco", *MB["Sunset"]), ("retro", *RB["Leopard / Brown"]), ("monaco", *MB["Leopard / blue"]),
+        ("monaco", *MB["Black / Blue"]), ("monaco", *MB["Black / brown"])]
+bests = "\n".join(card(*c) for c in BEST)
 
 TICK = open(".body-v1-src.html", encoding="utf-8").read().split('<svg class="tick"', 1)[1].split("</svg>", 1)[0]
 TICK = '<svg class="tick"' + TICK + "</svg>"
@@ -102,13 +108,16 @@ igs = "".join(f'<a class="igp" href="https://www.instagram.com/p/{i}/" target="_
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
 
-new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=5">') + f"""<body>
+new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=6">') + f"""<body>
 <div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span class="on">{p}</span>' if k==0 else f'<span>{p}</span>' for k,p in enumerate(PROMISES))}</div><button class="ra" aria-label="Suivant">›</button></div>
 <section class="sec shop"><div class="wrap"><div class="tabs"><button class="on" data-f="all">Tout</button><button data-f="retro">Rétro</button><button data-f="monaco">Monaco</button></div></div>
 <div class="row prow">
 {cards}
 </div></section>
 {OFFER}
+<section class="sec best"><div class="wrap sec-h"><h2 class="cond">Best-sellers</h2></div><div class="row prow brow">
+{bests}
+</div></section>
 <div class="mq"><div class="mqi">{MQ}</div></div>
 <section class="tiles wrap">
 <a class="tile" href="{RETRO}" target="_top"><img src="clips/r-blackblack.jpg?v=2" alt="Rétro portée" loading="lazy"><div><b class="cond">Rétro</b><u>Voir</u></div></a>
@@ -121,7 +130,7 @@ new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="
 {REV}
 <section class="sec ig"><div class="wrap sec-h"><h2 class="cond">Suivez-nous · @leopard.eyewear</h2></div><div class="row igrow"><div class="igtrack">{igs}{igs}</div></div></section>
 {GUIDE}
-<script src="home2.js?v=5"></script>
+<script src="home2.js?v=6"></script>
 {TAIL}"""
 open("body.html", "w", encoding="utf-8").write(new)
 print("ok", len(new))
