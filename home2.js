@@ -24,11 +24,12 @@
   document.querySelectorAll('.prow,.lrow').forEach(function (row) {
     var w = document.createElement('div'); w.className = 'rowwrap';
     row.parentNode.insertBefore(w, row); w.appendChild(row);
+    var nav = document.createElement('div'); nav.className = 'rnav'; w.appendChild(nav);
     ['l', 'r'].forEach(function (s) {
       var b = document.createElement('button'); b.className = 'rarr ' + s; b.setAttribute('aria-label', s === 'l' ? 'Précédent' : 'Suivant');
       b.textContent = s === 'l' ? '‹' : '›';
       b.addEventListener('click', function () { row.scrollBy({ left: (s === 'l' ? -1 : 1) * row.clientWidth * 0.8, behavior: 'smooth' }); });
-      w.appendChild(b);
+      nav.appendChild(b);
     });
     var bl = w.querySelector('.rarr.l'), br = w.querySelector('.rarr.r');
     function upd() { bl.disabled = row.scrollLeft < 8; br.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; }

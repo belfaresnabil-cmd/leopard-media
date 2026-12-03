@@ -98,3 +98,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d .rarr{color:#0b1a39;border:0;top:calc(50% - 60px)}
 .d .rarr[disabled]{opacity:0;pointer-events:none}
 .d .prow,.d .lrow{scroll-padding-left:max(16px,calc((100% - 1168px)/2))}
+/* computer arrows: small outline pair on the tabs/title line (Fozoco style), not over the cards */
+.d .rarr{position:static;width:36px;height:36px;font-size:20px;line-height:1;background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none;opacity:.8}
+.d .rarr:hover{opacity:1}
+.d .rarr[disabled]{opacity:.25;pointer-events:none}
+.rnav{display:none}
+.d .rnav{display:flex;gap:8px;position:absolute;top:-52px;right:max(16px,calc((100% - 1168px)/2));z-index:5}
