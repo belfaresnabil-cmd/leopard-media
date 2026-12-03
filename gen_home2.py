@@ -100,8 +100,8 @@ HEAD = body.split("<body>", 1)[0]
 TAIL = '<script src="blocks.js?v=6"></script>\n' + body.split('<script src="blocks.js?v=6"></script>', 1)[1]
 
 IG = "https://www.instagram.com/leopard.eyewear/"
-igs = "".join(f'<a class="igp" href="{IG}" target="_blank" rel="noopener"><img src="{p}" alt="" loading="lazy"></a>' for p in
-              ["clips/r-blackblue-still.jpg", "img/c-alla.webp", "clips/m-photo1.jpg", "clips/r-grey.jpg", "img/c-duks.webp", "clips/m-leopardblue.jpg"])
+IGP = ["DcJfzZFK9bL", "DYSd-kKq6z7", "DYNEk7Yikue", "DYH73yQir9i", "DYGDxDTCu1x", "DYCv2mWihhg", "DRkR7rICj6P"]  # owner picks 2026-12-03 (IG1 4 5 6 7 8 10)
+igs = "".join(f'<a class="igp" href="https://www.instagram.com/p/{i}/" target="_blank" rel="noopener"><img src="img/ig-{i}.jpg" alt="Leopard Eyewear sur Instagram" loading="lazy"></a>' for i in IGP)
 
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
