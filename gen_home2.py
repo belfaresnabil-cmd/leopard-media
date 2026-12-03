@@ -106,8 +106,8 @@ igs = "".join(f'<a class="igp" href="{IG}" target="_blank" rel="noopener"><img s
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
 
-new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=1">') + f"""<body>
-<div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span>{p}</span>' for p in PROMISES)}</div><button class="ra" aria-label="Suivant">›</button></div>
+new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=2">') + f"""<body>
+<div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span class="on">{p}</span>' if k==0 else f'<span>{p}</span>' for k,p in enumerate(PROMISES))}</div><button class="ra" aria-label="Suivant">›</button></div>
 <section class="sec shop"><div class="wrap"><div class="tabs"><button class="on" data-f="all">Tout</button><button data-f="retro">Rétro</button><button data-f="monaco">Monaco</button></div></div>
 <div class="row prow">
 {cards}
@@ -125,7 +125,7 @@ new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="
 {REV}
 <section class="sec ig"><div class="wrap sec-h"><h2 class="cond">Suivez-nous · @leopard.eyewear</h2></div><div class="row igrow">{igs}</div></section>
 {GUIDE}
-<script src="home2.js?v=1"></script>
+<script src="home2.js?v=2"></script>
 {TAIL}"""
 open("body.html", "w", encoding="utf-8").write(new)
 print("ok", len(new))

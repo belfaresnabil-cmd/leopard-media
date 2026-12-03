@@ -3,7 +3,7 @@
   var spans = document.querySelectorAll('.rt span'), i = 0, t;
   function go(n) { if (!spans.length) return; spans[i].classList.remove('on'); i = (n + spans.length) % spans.length; spans[i].classList.add('on'); }
   function auto() { clearInterval(t); t = setInterval(function () { go(i + 1); }, 3200); }
-  if (spans.length) { spans[0].classList.add('on'); auto(); }
+  if (spans.length) { auto(); }
   var ar = document.querySelectorAll('.rot .ra');
   if (ar[0]) ar[0].addEventListener('click', function () { go(i - 1); auto(); });
   if (ar[1]) ar[1].addEventListener('click', function () { go(i + 1); auto(); });
