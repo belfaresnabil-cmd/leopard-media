@@ -1,7 +1,7 @@
 """Generate the embed pages (models.html, moment.html, walls.html). Run: python gen.py"""
 import os
 D = os.path.dirname(os.path.abspath(__file__))
-STORE = 'https://leopard-eyewear-5495.kllix.net'
+STORE = 'https://leopard-eyewear-1.kllix.net'
 M, R = STORE + '/products/7', STORE + '/products/8'
 
 HEAD = '''<!doctype html>
