@@ -1,7 +1,7 @@
 /* Home v2 (Fozoco-style layout, mockup design/home-v2) — on top of blocks.css */
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* rotating promise strip under the hero */
-.rot{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;height:40px;padding:0 4px}
+.rot{display:flex;align-items:center;justify-content:space-between;background:#0b1a39;color:#fff;height:40px;padding:0 4px}
 .ra{width:40px;height:40px;font-size:20px;color:#fff;opacity:.75}
 .rt{position:relative;flex:1;height:40px;overflow:hidden;text-align:center}
 .rt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-text);letter-spacing:.07em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
@@ -10,15 +10,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .shop{padding-top:20px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{font:600 14px/1 var(--f-text);padding:11px 17px;border-radius:99px;background:var(--surf);color:var(--ink);min-height:40px}
-.tabs button.on{background:var(--ink);color:#fff}
+.tabs button.on{background:#0b1a39;color:#fff}
 .prow{gap:10px}
-.pcard{flex:0 0 232px;scroll-snap-align:start;display:block}
+.pcard{flex:0 0 232px;scroll-snap-align:start;scroll-snap-stop:always;display:block}
 .pcard[hidden]{display:none}
 .pcard .ph{height:250px;border-radius:14px}
 .pcard .swap .pk{padding:10% 8% 22%}
 .pb{position:absolute;left:0;top:12px;z-index:3;font:800 11px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:0 8px 8px 0}
-.pb.bs{background:var(--ink);color:#fff}
-.ostrip{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:#fff;text-align:center;font:800 11px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;padding:9px 6px}
+.pb.bs{background:#0b1a39;color:#fff}
+.ostrip{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#0b1a39;color:#fff;text-align:center;font:800 11px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;padding:9px 6px}
 .ostrip em{font-style:normal;color:var(--acc);margin:0 4px}
 .pcard .play{bottom:42px}
 .pcard h3{font:700 15px/1.25 var(--f-text);margin-top:10px}
@@ -39,15 +39,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tile u{font:600 13px/1.6 var(--f-text)}
 /* loved-by row: photos + clips with a mini product card */
 .lrow{gap:10px}
-.lv{position:relative;flex:0 0 210px;height:350px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--surf);margin:0}
+.lv{position:relative;flex:0 0 210px;height:350px;border-radius:16px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:var(--surf);margin:0}
 .lv .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lv figcaption{position:absolute;left:12px;top:12px;z-index:2;color:#fff;font:700 13px/1.2 var(--f-text);text-shadow:0 1px 5px rgba(0,0,0,.6);display:flex;align-items:center;gap:4px}
 .lv figcaption .tick{width:15px;height:15px}
-.mini{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;background:#fff;color:var(--ink);border-radius:12px;padding:8px;display:grid;grid-template-columns:46px 1fr;gap:2px 8px;align-items:center}
+.mini{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;background:#fff;color:#0b1a39;border-radius:12px;padding:8px;display:grid;grid-template-columns:46px 1fr;gap:2px 8px;align-items:center}
 .mini img{width:46px;grid-row:span 2}
 .mini b{font:700 12px/1.2 var(--f-text)}
 .mini span{font:700 12px/1 var(--f-text);color:#ad4e11}
-.mini i{grid-column:1/-1;font-style:normal;background:var(--ink);color:#fff;text-align:center;font:700 11px/1 var(--f-text);letter-spacing:.08em;text-transform:uppercase;padding:10px;border-radius:99px;margin-top:6px}
+.mini i{grid-column:1/-1;font-style:normal;background:var(--ink);color:#fff;text-align:center;font:700 11px/1 var(--f-text);letter-spacing:.08em;text-transform:uppercase;padding:10px;border-radius:99px;margin-top:6px;background:#0b1a39;color:#fff}
 /* instagram row */
 .ig .sec-h h2{font-size:28px}
 .igrow{gap:8px}
@@ -66,7 +66,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d .igp{flex-basis:220px;height:270px}
 .d .ig .sec-h h2{font-size:40px}
 @media (prefers-color-scheme:dark){
-  .tabs button{background:var(--surf);color:var(--ink)}
+  .rot{background:#06102a}
+  .tabs button{background:#13244a;color:#fff}
   .tabs button.on{background:#fff;color:#0b1a39}
   .pp,.mini span{color:var(--acc)}
 }
@@ -85,3 +86,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rarr{display:none}
 .d .rarr{display:grid;place-items:center;position:absolute;top:40%;z-index:5;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;box-shadow:0 4px 14px rgba(11,26,57,.18)}
 .d .rarr.l{left:max(8px,calc((100% - 1200px)/2))}.d .rarr.r{right:max(8px,calc((100% - 1200px)/2))}
+
+/* instagram row: moves on its own (marquee), pauses while touched/hovered */
+.igrow{overflow:hidden!important;scroll-snap-type:none!important;padding-left:0!important;padding-right:0!important}
+.igtrack{display:flex;gap:8px;width:max-content;animation:igm 40s linear infinite}
+.igrow:hover .igtrack,.igrow:active .igtrack{animation-play-state:paused}
+@keyframes igm{to{transform:translateX(-50%)}}
+.d .igrow{justify-content:flex-start}

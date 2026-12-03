@@ -80,12 +80,8 @@ def clipcard(clip, who, cut, label, href, key):
 
 loved = "\n".join([
     celeb("img/c-momo.webp", "Cheb Momo", ("img/r-leopard-brown.webp", "Rétro · Leopard / Brown", RETRO, "retro")),
-    clipcard("clips/r-blackblack", "Client", "img/r-black-black.webp", "Rétro · Black / Black", RETRO, "retro"),
-    clipcard("clips/m-transpblue", "Client", "img/m01.webp", "Monaco · Transparent / Blue", MONACO, "monaco"),
     celeb("img/c-meddour.webp", "Meddour Slimane"),
-    clipcard("clips/r-grey", "Client", "img/r-grey.webp", "Rétro · Grey", RETRO, "retro"),
     celeb("img/c-alla.webp", "Alla Eddine"),
-    clipcard("clips/m-sunset", "Client", "img/m12.webp", "Monaco · Sunset", MONACO, "monaco"),
     celeb("img/c-duks.webp", "Duks"),
 ])
 
@@ -106,7 +102,7 @@ igs = "".join(f'<a class="igp" href="https://www.instagram.com/p/{i}/" target="_
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
 
-new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=2">') + f"""<body>
+new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=3">') + f"""<body>
 <div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span class="on">{p}</span>' if k==0 else f'<span>{p}</span>' for k,p in enumerate(PROMISES))}</div><button class="ra" aria-label="Suivant">›</button></div>
 <section class="sec shop"><div class="wrap"><div class="tabs"><button class="on" data-f="all">Tout</button><button data-f="retro">Rétro</button><button data-f="monaco">Monaco</button></div></div>
 <div class="row prow">
@@ -118,14 +114,14 @@ new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="
 <a class="tile" href="{RETRO}" target="_top"><img src="clips/r-blackblack.jpg?v=2" alt="Rétro portée" loading="lazy"><div><b class="cond">Rétro</b><u>Voir</u></div></a>
 <a class="tile" href="{MONACO}" target="_top"><img src="clips/m-photo1.jpg" alt="Monaco portée" loading="lazy"><div><b class="cond">Monaco</b><u>Voir</u></div></a>
 </section>
-<section class="sec"><div class="wrap sec-h"><h2 class="cond">Ils portent Leopard <span class="em">🧡</span></h2></div><div class="row lrow">
+<section class="sec"><div class="wrap sec-h"><h2 class="cond" style="font-size:40px;white-space:nowrap">Ils portent Leopard <span class="em">🧡</span></h2></div><div class="row lrow">
 {loved}
 </div></section>
 {WHY}
 {REV}
-<section class="sec ig"><div class="wrap sec-h"><h2 class="cond">Suivez-nous · @leopard.eyewear</h2></div><div class="row igrow">{igs}</div></section>
+<section class="sec ig"><div class="wrap sec-h"><h2 class="cond">Suivez-nous · @leopard.eyewear</h2></div><div class="row igrow"><div class="igtrack">{igs}{igs}</div></div></section>
 {GUIDE}
-<script src="home2.js?v=2"></script>
+<script src="home2.js?v=3"></script>
 {TAIL}"""
 open("body.html", "w", encoding="utf-8").write(new)
 print("ok", len(new))

@@ -21,7 +21,7 @@
 // computer: arrows on the sliding rows
 (function () {
   if (!document.documentElement.classList.contains('d')) return;
-  document.querySelectorAll('.prow,.lrow,.igrow').forEach(function (row) {
+  document.querySelectorAll('.prow,.lrow').forEach(function (row) {
     var w = document.createElement('div'); w.className = 'rowwrap';
     row.parentNode.insertBefore(w, row); w.appendChild(row);
     ['l', 'r'].forEach(function (s) {
