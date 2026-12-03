@@ -38,10 +38,16 @@ def worn(w):
         return f'<video class="on" data-src="{w}.mp4?v=2" poster="{w}.jpg?v=2" muted playsinline loop preload="none"></video><span class="play"></span>'
     return f'<img class="on" src="{w}" alt="" loading="lazy">'
 
-def card(model, name, cut, w, best):
+def card(model, name, cut, w, best, row="best"):
     retro = model == "retro"
     href = RETRO if retro else MONACO
-    badge = '<span class="pb bs">Best-seller</span>' if best else ""
+    if row == "best":
+        badge = '<span class="pb bs">Best-seller</span>' if best else ""
+    elif model == "retro":
+        badge = '<span class="pb dc">−23%</span>'  # 2 990 vs 3 900 DA
+    else:
+        badge = '<span class="pb pop">Populaire</span>' if best else ""
+
     strip = 'Packs <em>|</em> 2 paires = 5 500 DA' if retro else 'Verres 4 saisons <em>|</em> UV400'
     price = ('<span data-price="retro">2 990 DA</span><s>3 900 DA</s>' if retro
              else '<span data-price="monaco">2 900 DA</span>')
@@ -60,7 +66,7 @@ ri, mi = r[2:], m[1:]
 while ri or mi:
     if mi: order.append(("monaco", *mi.pop(0)))
     if ri: order.append(("retro", *ri.pop(0)))
-cards = "\n".join(card(*c) for c in order)
+cards = "\n".join(card(*c, row="shop") for c in order)
 # best-seller row: owner's list, 2026-12-03 (Rétro "Orange" pending: no store colour of that name)
 RB = {c[0]: c for c in RETRO_C}; MB = {c[0]: c for c in MONACO_C}
 BEST = [("retro", *RB["Black / Black"]), ("monaco", *MB["Transparent / Blue"]), ("retro", *RB["Black / Blue"]),
@@ -108,7 +114,7 @@ igs = "".join(f'<a class="igp" href="https://www.instagram.com/p/{i}/" target="_
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
 
-new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=6">') + f"""<body>
+new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=7">') + f"""<body>
 <div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span class="on">{p}</span>' if k==0 else f'<span>{p}</span>' for k,p in enumerate(PROMISES))}</div><button class="ra" aria-label="Suivant">›</button></div>
 <section class="sec shop"><div class="wrap"><div class="tabs"><button class="on" data-f="all">Tout</button><button data-f="retro">Rétro</button><button data-f="monaco">Monaco</button></div></div>
 <div class="row prow">
