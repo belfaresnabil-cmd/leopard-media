@@ -77,15 +77,15 @@ a{color:inherit;text-decoration:none}
 .offer h2{font-size:72px;color:#fff}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tier{background:#fff;color:var(--ink);border-radius:14px;padding:12px 6px 10px;display:grid;gap:4px;text-align:center;justify-items:center}
-.tier i{font:800 14px/1 var(--f-disp);font-variation-settings:"wdth" 80;font-style:normal;background:var(--ink);color:#fff;border-radius:6px;padding:4px 6px}
-.tier b{font:800 28px/1 var(--f-disp);font-variation-settings:"wdth" 80;font-variant-numeric:tabular-nums}
+.tier i{font:800 14px/1 var(--f-disp);font-variation-settings:"wdth" 80;font-style:normal;background:#e6f1f0;color:#197278;border-radius:6px;padding:4px 6px}
+.tier b{font:800 28px/1 var(--f-disp);font-variation-settings:"wdth" 80;font-variant-numeric:tabular-nums;color:#197278}
 .tier span{font-size:13px;color:var(--sub)}
 .orow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .orow p{font-size:14px;opacity:.88;max-width:22ch}
 .cta.spin{position:relative;overflow:hidden;isolation:isolate;background:transparent}
 .cta.spin::before{content:"";position:absolute;inset:-160%;background:conic-gradient(from 0deg,#fff,var(--acc) 25%,var(--acc) 75%,#fff);animation:spin 3.5s linear infinite;z-index:-2}
 .cta.spin::after{content:"";position:absolute;inset:3px;border-radius:99px;background:var(--acc);z-index:-1}
-.band .cta{color:#073b3e}.band .cta.spin::after{background:#fff}.band .cta.spin::before{background:conic-gradient(from 0deg,#e27b30,#fff 25%,#fff 75%,#e27b30)}
+.band .cta{color:#073b3e}.band .cta.spin::after{background:#fff}.band .cta.spin::before{background:conic-gradient(from 0deg,#9fd0cc,#fff 25%,#fff 75%,#9fd0cc)}
 @keyframes spin{to{transform:rotate(1turn)}}
 .d .offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center;padding:44px 16px}
 .d .offer .eb{grid-column:1;grid-row:1;align-self:end}
@@ -162,7 +162,8 @@ figure{margin:0}
   .more .swap{background:transparent;border-color:#2b6a6e}
   .band{background:#197278}
   .tier{background:var(--card);color:#fff}
-  .tier i{background:#197278;color:#fff}
+  .tier i{background:#e6f1f0;color:#197278}
+  .tier b{color:#fff}
   .tier span{color:var(--sub)}
   .cta{color:#fff}
   .celeb figcaption,.mo-cap{background:#197278;color:#fff}
