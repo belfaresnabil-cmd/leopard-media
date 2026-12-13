@@ -66,8 +66,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d .igp{flex-basis:220px;height:270px}
 .d .ig .sec-h h2{font-size:40px}
 @media (prefers-color-scheme:dark){
-  .rot{background:#06102a}
-  .tabs button{background:#13244a;color:#fff}
+  .rot{background:#0b2f31}
+  .tabs button{background:#124346;color:#fff}
   .tabs button.on{background:#fff;color:#1f1919}
   .pp,.mini span{color:var(--acc)}
 }

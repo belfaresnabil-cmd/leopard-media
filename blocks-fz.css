@@ -174,10 +174,10 @@ figure{margin:0}
   .step{background:transparent;border-color:#2b6a6e}
   .step-h i{background:#fff;color:#1f1919}
   .how div,.shape,.sz{background:var(--card)}
-  .shape svg{fill:#13244a;stroke:#ffffff}
+  .shape svg{fill:#124346;stroke:#ffffff}
   .pick{background:#f7f5f4;color:#1f1919}
   .rv img{border-color:var(--line)}
-  .mo-media{background:#13244a}
+  .mo-media{background:#124346}
 }
 .guide-band{display:grid;gap:8px;border:1.5px solid var(--ink);border-radius:16px;padding:18px 16px;background:#fff;color:var(--ink);text-decoration:none}
 .gb-t{font-size:34px;line-height:.95}
