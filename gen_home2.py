@@ -44,13 +44,13 @@ def card(model, name, cut, w, best, row="best"):
     if row == "best":
         badge = '<span class="pb bs">Best-seller</span>' if best else ""
     elif model == "retro":
-        badge = '<span class="pb dc">−23%</span>'  # 2 990 vs 3 900 DA
+        badge = '<span class="pb dc">−29%</span>'  # 2 500 vs 3 500 DA (promo fin d'année, until 31 Dec 2026)
     else:
         badge = '<span class="pb pop">Populaire</span>' if best else ""
 
-    strip = 'Packs <em>|</em> 2 paires = 5 500 DA' if retro else 'Verres 4 saisons <em>|</em> UV400'
-    price = ('<span data-price="retro">2 990 DA</span><s>3 900 DA</s>' if retro
-             else '<span data-price="monaco">2 900 DA</span>')
+    strip = "Promo <em>|</em> jusqu'au 31 déc." if retro else 'Verres 4 saisons <em>|</em> UV400'
+    price = ('<span data-price="retro">2 500 DA</span><s>3 500 DA</s>' if retro
+             else '<span data-price="monaco">2 500 DA</span><s>3 500 DA</s>')
     n = f"{len(RETRO_C)} couleurs" if retro else f"{len(MONACO_C)} couleurs"
     label = "Rétro" if retro else "Monaco"
     data = " data-worn" if w else ""
@@ -82,13 +82,13 @@ def celeb(img, name, pair=None):
     if pair:
         cut, label, href, key = pair
         mini = (f'<a class="mini" href="{href}" target="_top"><img src="{cut}" alt=""><b>{label}</b>'
-                f'<span data-price="{key}">{"2 990 DA" if key == "retro" else "2 900 DA"}</span><i>Commander</i></a>')
+                f'<span data-price="{key}">2 500 DA</span><i>Commander</i></a>')
     return f'<figure class="lv"><img class="bg" src="{img}" alt="{name} porte Leopard" loading="lazy"><figcaption>{name} {TICK}</figcaption>{mini}</figure>'
 
 def clipcard(clip, who, cut, label, href, key):
     return (f'<figure class="lv"><video class="auto bg" data-src="{clip}.mp4?v=2" poster="{clip}.jpg?v=2" muted playsinline loop preload="none"></video>'
             f'<figcaption>{who}</figcaption><a class="mini" href="{href}" target="_top"><img src="{cut}" alt=""><b>{label}</b>'
-            f'<span data-price="{key}">{"2 990 DA" if key == "retro" else "2 900 DA"}</span><i>Commander</i></a></figure>')
+            f'<span data-price="{key}">2 500 DA</span><i>Commander</i></a></figure>')
 
 loved = "\n".join([
     celeb("img/c-momo.webp", "Cheb Momo", ("img/r-leopard-brown.webp", "Rétro · Leopard / Brown", RETRO, "retro")),
