@@ -10,7 +10,7 @@ CDN = "https://cdn.kllix.net/uploads/tenant_122/"
 RETRO_C = [
     ("Black / Black", "img/r-black-black.webp", "clips/r-blackblack", True),
     ("Black / Blue", "img/r-black-blue.webp", "clips/r-blackblue", True),
-    ("Brown", "img/r-brown-real.webp", "clips/r-brown", False),
+    ("Brown", "img/r-brown-owner.webp", "clips/r-brown", False),
     ("Ice / Blue", "img/r-ice-blue.webp", "clips/r-iceblue", False),
     ("Leopard / Brown", "img/r-leopard-brown.webp", "img/c-momo.webp", True),
     ("Grey", "img/r-grey.webp", "clips/r-grey", False),
