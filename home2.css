@@ -107,3 +107,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pb.dc{background:#197278;color:#fff}
 .pb.pop{background:#fff;color:#1f1919;box-shadow:0 1px 4px rgba(31,25,25,.15)}
 .rrow .rv{scroll-snap-align:start;scroll-snap-stop:always}
+
+/* sold-out cards (2026-12-16) */
+.pcard.sold .pk{opacity:.5;filter:grayscale(1)}
+.pcard.sold .ph{background:linear-gradient(#f7f5f4 calc(100% - 34px),#6b6f6f 0)}
+.pcard.sold .ostrip{background:#6b6f6f}
+.pcard.sold h3{opacity:.75}
+.pb.so{background:#1f1919;color:#fff}
+.pcard.sold .pp .sot{color:#b9c9c7;font-weight:600}

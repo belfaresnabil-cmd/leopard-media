@@ -1,6 +1,7 @@
 # Home body v2 (Fozoco-style layout, owner-approved mockup design/home-v2, 2026-12-03).
 # Writes body.html. Replaces the older gen_body.py output (Nos modeles / moment / Toutes les couleurs removed).
-import html
+import html, sys
+OUT = sys.argv[1] if len(sys.argv) > 1 else "body.html"  # preview: python gen_home2.py body-preview.html
 
 S = "https://leopard-eyewear-1.kllix.net"
 RETRO, MONACO = S + "/products/8", S + "/products/7"
@@ -31,6 +32,10 @@ MONACO_C = [
     ("Black / gradient blue", CDN + "9317d13d-0b23-4b2a-bf3e-2d5601f5cf73-1796163230.webp", None, False),
 ]
 
+# sold out on the store (owner, 2026-12-16): card stays, greyed, "Épuisé". Remove a name here when it is restocked.
+SOLD = {("retro", "Black / Black"), ("retro", "Ice / Blue"), ("retro", "Leopard / Brown")}
+RETRO_ON_SALE = 7  # colours that can be ordered on /products/8 (includes Leopard/Pink, which has no card)
+
 def worn(w):
     if not w:
         return ""
@@ -48,13 +53,19 @@ def card(model, name, cut, w, best, row="best"):
     else:
         badge = '<span class="pb pop">Populaire</span>' if best else ""
 
+    sold = (model, name) in SOLD
+    if sold:
+        badge = '<span class="pb so">Épuisé</span>'
     strip = "Promo <em>|</em> jusqu'au 31 déc." if retro else 'Verres 4 saisons <em>|</em> UV400'
     price = ('<span data-price="retro">2 500 DA</span><s>3 500 DA</s>' if retro
              else '<span data-price="monaco">2 500 DA</span><s>3 500 DA</s>')
-    n = f"{len(RETRO_C)} couleurs" if retro else f"{len(MONACO_C)} couleurs"
+    if sold:
+        w = None  # plain product photo only, no worn clip
+        strip, price = "Autres couleurs disponibles", '<span class="sot">Épuisé pour le moment</span>'
+    n = f"{RETRO_ON_SALE} couleurs" if retro else f"{len(MONACO_C)} couleurs"
     label = "Rétro" if retro else "Monaco"
     data = " data-worn" if w else ""
-    return (f'<a class="pcard" data-m="{model}" href="{href}" target="_top">'
+    return (f'<a class="pcard{" sold" if sold else ""}" data-m="{model}" href="{href}" target="_top">'
             f'<div class="swap ph"{data}>{badge}<img class="pk" src="{cut}" alt="{label} {html.escape(name)}" loading="lazy">{worn(w)}'
             f'<div class="ostrip">{strip}</div></div>'
             f'<h3>{label} · {html.escape(name)}</h3><p class="pp">{price}</p><p class="cnt">{n}</p></a>')
@@ -66,12 +77,14 @@ ri, mi = r[2:], m[1:]
 while ri or mi:
     if mi: order.append(("monaco", *mi.pop(0)))
     if ri: order.append(("retro", *ri.pop(0)))
+order.sort(key=lambda c: (c[0], c[1]) in SOLD)  # sold-out cards last
 cards = "\n".join(card(*c, row="shop") for c in order)
 # best-seller row: owner's list, 2026-12-03 (Rétro "Orange" pending: no store colour of that name)
 RB = {c[0]: c for c in RETRO_C}; MB = {c[0]: c for c in MONACO_C}
 BEST = [("retro", *RB["Black / Black"]), ("monaco", *MB["Transparent / Blue"]), ("retro", *RB["Black / Blue"]),
         ("monaco", *MB["Sunset"]), ("retro", *RB["Leopard / Brown"]), ("monaco", *MB["Leopard / blue"]),
         ("monaco", *MB["Black / Blue"]), ("monaco", *MB["Black / brown"])]
+BEST.sort(key=lambda c: (c[0], c[1]) in SOLD)
 bests = "\n".join(card(*c) for c in BEST)
 
 TICK = open(".body-v1-src.html", encoding="utf-8").read().split('<svg class="tick"', 1)[1].split("</svg>", 1)[0]
@@ -81,6 +94,10 @@ def celeb(img, name, pair=None):
     mini = ""
     if pair:
         cut, label, href, key = pair
+        m, _, col = label.partition(" · ")
+        if (key, col) in SOLD:
+            return (f'<figure class="lv"><img class="bg" src="{img}" alt="{name} porte Leopard" loading="lazy"><figcaption>{name} {TICK}</figcaption>'
+                    f'<a class="mini" href="{href}" target="_top"><img src="{cut}" alt=""><b>{label}</b><span>Épuisé</span><i>Voir les couleurs</i></a></figure>')
         mini = (f'<a class="mini" href="{href}" target="_top"><img src="{cut}" alt=""><b>{label}</b>'
                 f'<span data-price="{key}">2 500 DA</span><i>Commander</i></a>')
     return f'<figure class="lv"><img class="bg" src="{img}" alt="{name} porte Leopard" loading="lazy"><figcaption>{name} {TICK}</figcaption>{mini}</figure>'
@@ -100,7 +117,7 @@ loved = "\n".join([
 body = open(".body-v1-src.html", encoding="utf-8").read()
 def grab(start, end):
     a = body.index(start); b = body.index(end, a) + len(end); return body[a:b]
-OFFER = grab('<section class="band">', "</section>")
+OFFER = open("offer-band.html", encoding="utf-8").read()  # live promo band; edit it there (the one in .body-v1-src.html still has the old packs)
 WHY = grab('<section class="sec"><div class="wrap"><div class="sec-h"><h2 class="cond">Pourquoi Leopard', "</div></div></section>")
 REV = grab('<section class="sec"><div class="wrap"><div class="bignum', "</div></section>")
 GUIDE = grab('<section class="sec"><div class="wrap"><a class="guide-band"', "</section>")
@@ -114,7 +131,7 @@ igs = "".join(f'<a class="igp" href="https://www.instagram.com/p/{i}/" target="_
 PROMISES = ["✓ Livraison en 48h · 69 wilayas", "✓ Paiement à la livraison", "✓ +5 000 paires vendues"]
 MQ = "".join(f"<span>{t}</span><span>✦</span>" for t in ["Paiement à la livraison", "Échange gratuit si erreur", "Livraison 48h", "69 wilayas"] * 3)
 
-new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=9">\n<link rel="stylesheet" href="home2.css?v=8">') + f"""<body>
+new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="stylesheet" href="blocks.css?v=11">\n<link rel="stylesheet" href="home2.css?v=9">') + f"""<body>
 <div class="rot"><button class="ra" aria-label="Précédent">‹</button><div class="rt">{''.join(f'<span class="on">{p}</span>' if k==0 else f'<span>{p}</span>' for k,p in enumerate(PROMISES))}</div><button class="ra" aria-label="Suivant">›</button></div>
 <section class="sec shop"><div class="wrap"><div class="tabs"><button class="on" data-f="all">Tout</button><button data-f="retro">Rétro</button><button data-f="monaco">Monaco</button></div></div>
 <div class="row prow">
@@ -138,5 +155,5 @@ new = HEAD.replace('<link rel="stylesheet" href="blocks.css?v=9">', '<link rel="
 {GUIDE}
 <script src="home2.js?v=6"></script>
 {TAIL}"""
-open("body.html", "w", encoding="utf-8").write(new)
+open(OUT, "w", encoding="utf-8").write(new)
 print("ok", len(new))
