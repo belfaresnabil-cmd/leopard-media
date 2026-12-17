@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>Leopard Eyewear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}html,body{overflow:hidden;background:#fff;color:#1f1919;font-family:Inter,system-ui,sans-serif}
+.in{max-width:1200px;margin:0 auto}.h{display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;height:48px}h2{font:800 28px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.nav{display:none;gap:8px}.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #1f1919;background:#fff;font-size:22px;line-height:1;cursor:pointer}.nav button:hover{background:#1f1919;color:#fff}
+.r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}.r::-webkit-scrollbar{display:none}
+a{flex:0 0 212px;scroll-snap-align:start;color:inherit;text-decoration:none;display:block}.v{height:265px;border-radius:16px;overflow:hidden;background:#f1f1f3}video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+a:hover video{transform:scale(1.03)}b{display:block;font-weight:700;font-size:15px;padding-top:10px}small{font-weight:500;font-size:14px;color:#197278;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:860px){h2{font-size:38px}.nav{display:flex}a{flex-basis:276px}.v{height:345px}.r{gap:16px}}</style></head><body><div class="in"><div class="h"><h2>Portées en vrai</h2><div class="nav"><button aria-label="Précédent">‹</button><button aria-label="Suivant">›</button></div></div><div class="r"></div></div>
+<script>
+var S='https://leopard-eyewear-1.kllix.net/products/',L=[[10,'Monaco Sunset','monaco-sunset-v2'],[20,'Rétro Black/Blue','retro-black-blue-v3'],[13,'Monaco Black/Blue','monaco-black-blue-v3'],[22,'Rétro Brown','retro-brown-v3'],[15,'Monaco Black/Brown','monaco-black-brown-v2'],[25,'Rétro Black/Gold','retro-black-gold-v3'],[11,'Monaco Transparent/Blue','monaco-transparent-blue-v2'],[23,'Rétro Grey','retro-grey-v1']];
+var r=document.querySelector('.r');r.innerHTML=L.map(function(x){return '<a href="'+S+x[0]+'" target="_top"><div class="v"><video muted loop playsinline preload="none" poster="cp/'+x[2]+'.jpg?v=5" data-s="cp/'+x[2]+'.mp4?v=5"></video></div><b>'+x[1]+'</b><small>Voir la paire</small></a>'}).join('');
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;var p=v.play();p&&p.catch(function(){})}else v.pause()})},{threshold:.35});document.querySelectorAll('video').forEach(function(v){v.muted=true;o.observe(v)})}
+var b=document.querySelectorAll('.nav button');b[0].onclick=function(){r.scrollBy({left:-600,behavior:'smooth'})};b[1].onclick=function(){r.scrollBy({left:600,behavior:'smooth'})};
+</script></body></html>
