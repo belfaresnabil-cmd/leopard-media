@@ -73,7 +73,7 @@ page = f"""<!doctype html>
 .tp{{position:absolute;right:10px;bottom:44px;z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:#197278;display:grid;place-items:center;box-shadow:0 1px 4px rgba(31,25,25,.18);transition:opacity .3s}}.swap.show .tp{{opacity:0}}.d .tp{{display:none}}.cols .swap.show .on{{transform:scale(1.05)}}.ostrip em{{color:#fff;opacity:.7}}
 .d .cols .sec-h h2{{font-size:38px}}.d .cols .sec-h a{{margin-right:96px}}</style>{FOLLOW}</head>
 <body>
-<section class="sec cols"><div class="wrap sec-h"><h2>{TITLE}</h2><a href="https://leopard-eyewear-1.kllix.net/products" target="_top">Tout voir</a></div><div class="row prow">
+<section class="sec cols"><div class="wrap sec-h"><h2>{TITLE}</h2><a href="https://leopard-eyewear-1.kllix.net/leopard-eyewear-1/products" target="_top">Tout voir</a></div><div class="row prow">
 {cards}
 </div></section>
 <script src="blocks.js?v=6"></script>
