@@ -69,7 +69,7 @@ page = f"""<!doctype html>
 .cols .sec-h h2{{font:800 28px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-transform:none;color:#1f1919}}
 .cols .sec-h a{{color:#197278;text-decoration:underline;text-underline-offset:4px;font-size:15px}}
 .pb.nw{{background:#e27b30;color:#1f1919}}.pcard.sold .pp .sot{{color:#5f6363}}.pb.dc{{background:#197278;color:#fff}}
-.tp{{position:absolute;right:10px;bottom:44px;z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:#197278;display:grid;place-items:center;box-shadow:0 1px 4px rgba(31,25,25,.18);transition:opacity .3s}}.swap.show .tp{{opacity:0}}.ostrip em{{color:#fff;opacity:.7}}
+.tp{{position:absolute;right:10px;bottom:44px;z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:#197278;display:grid;place-items:center;box-shadow:0 1px 4px rgba(31,25,25,.18);transition:opacity .3s}}.swap.show .tp{{opacity:0}}.d .tp{{display:none}}.cols .swap.show .on{{transform:scale(1.05)}}.ostrip em{{color:#fff;opacity:.7}}
 .d .cols .sec-h h2{{font-size:38px}}.d .cols .sec-h a{{margin-right:96px}}</style></head>
 <body>
 <section class="sec cols"><div class="wrap sec-h"><h2>{TITLE}</h2><a href="https://leopard-eyewear-1.kllix.net/products" target="_top">Tout voir</a></div><div class="row prow">
