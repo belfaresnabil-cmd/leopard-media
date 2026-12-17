@@ -11,7 +11,12 @@
 <link rel="stylesheet" href="blocks.css?v=11">
 <link rel="stylesheet" href="home2.css?v=9">
 <script>(function(){var w=innerWidth,d=w>=860;document.documentElement.className=d?'d':'';document.documentElement.style.zoom=d?Math.min(1,w/1200):w/390})()</script>
-<style>html,body{overflow:hidden}html,body{background:#197278}</style></head>
+<style>html,body{overflow:hidden}html,body{background:#197278}</style><script>/* store links follow the address the shopper is on (old kllix address or leopardeyewear.store), so the cart is kept */
+(function(){var O='https://leopard-eyewear-1.kllix.net',p='';try{p=new URL(document.referrer).origin}catch(e){}
+if(!/^https:\/\/((www\.)?leopardeyewear\.store|leopard-eyewear-1\.kllix\.net)$/.test(p)||p===O)return;
+function f(e){var a=e.target.closest&&e.target.closest('a[href^="'+O+'"]');if(a)a.href=p+a.getAttribute('href').slice(O.length)}
+['pointerdown','click','focusin'].forEach(function(t){document.addEventListener(t,f,true)})})()</script>
+</head>
 <body>
 <section class="band"><div class="offer">
 <span class="eb">Promo fin d'année · au lieu de 3 500 DA</span>

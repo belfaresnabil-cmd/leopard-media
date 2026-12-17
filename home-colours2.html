@@ -17,7 +17,12 @@
 .cols .sec-h a{color:#197278;text-decoration:underline;text-underline-offset:4px;font-size:15px}
 .pb.nw{background:#e27b30;color:#1f1919}.pcard.sold .pp .sot{color:#5f6363}.pb.dc{background:#197278;color:#fff}
 .tp{position:absolute;right:10px;bottom:44px;z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:#197278;display:grid;place-items:center;box-shadow:0 1px 4px rgba(31,25,25,.18);transition:opacity .3s}.swap.show .tp{opacity:0}.d .tp{display:none}.cols .swap.show .on{transform:scale(1.05)}.ostrip em{color:#fff;opacity:.7}
-.d .cols .sec-h h2{font-size:38px}.d .cols .sec-h a{margin-right:96px}</style></head>
+.d .cols .sec-h h2{font-size:38px}.d .cols .sec-h a{margin-right:96px}</style><script>/* store links follow the address the shopper is on (old kllix address or leopardeyewear.store), so the cart is kept */
+(function(){var O='https://leopard-eyewear-1.kllix.net',p='';try{p=new URL(document.referrer).origin}catch(e){}
+if(!/^https:\/\/((www\.)?leopardeyewear\.store|leopard-eyewear-1\.kllix\.net)$/.test(p)||p===O)return;
+function f(e){var a=e.target.closest&&e.target.closest('a[href^="'+O+'"]');if(a)a.href=p+a.getAttribute('href').slice(O.length)}
+['pointerdown','click','focusin'].forEach(function(t){document.addEventListener(t,f,true)})})()</script>
+</head>
 <body>
 <section class="sec cols"><div class="wrap sec-h"><h2>Trouve ta couleur</h2><a href="https://leopard-eyewear-1.kllix.net/products" target="_top">Tout voir</a></div><div class="row prow">
 <a class="pcard" data-m="retro" href="https://leopard-eyewear-1.kllix.net/products/20" target="_top"><div class="swap ph" data-worn><span class="pb bs">Best-seller</span><img class="pk" src="img/r-black-blue.webp" alt="Rétro Black / Blue" loading="lazy"><img class="on" src="home3/c/retro-black-blue.webp?v=1" alt="Rétro Black / Blue portée" loading="lazy"><span class="tp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2m5-3s1.5 2 4 2s4-2 4-2M9 9h.01M15 9h.01"/></svg></span><div class="ostrip">Promo <em>|</em> jusqu'au 31 déc.</div></div><h3>Rétro · Black / Blue</h3><p class="pp"><span data-price="retro">2 500 DA</span><s>3 500 DA</s></p></a>

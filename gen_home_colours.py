@@ -50,6 +50,7 @@ def card(m, c, pid, cut, tag):
             f'<div class="swap ph" data-worn>{badge}<img class="pk" src="{cut}" alt="{label} {html.escape(c)}" loading="lazy">{worn}{SIGN}'
             f'<div class="ostrip">{strip}</div></div><h3>{label} · {html.escape(c)}</h3><p class="pp">{price}</p></a>')
 
+FOLLOW = '<script>/* store links follow the address the shopper is on (old kllix address or leopardeyewear.store), so the cart is kept */\n(function(){var O=\'https://leopard-eyewear-1.kllix.net\',p=\'\';try{p=new URL(document.referrer).origin}catch(e){}\nif(!/^https:\\/\\/((www\\.)?leopardeyewear\\.store|leopard-eyewear-1\\.kllix\\.net)$/.test(p)||p===O)return;\nfunction f(e){var a=e.target.closest&&e.target.closest(\'a[href^="\'+O+\'"]\');if(a)a.href=p+a.getAttribute(\'href\').slice(O.length)}\n[\'pointerdown\',\'click\',\'focusin\'].forEach(function(t){document.addEventListener(t,f,true)})})()</script>\n'
 cards = "\n".join(card(*x) for x in C)
 page = f"""<!doctype html>
 <html lang="fr">
@@ -70,7 +71,7 @@ page = f"""<!doctype html>
 .cols .sec-h a{{color:#197278;text-decoration:underline;text-underline-offset:4px;font-size:15px}}
 .pb.nw{{background:#e27b30;color:#1f1919}}.pcard.sold .pp .sot{{color:#5f6363}}.pb.dc{{background:#197278;color:#fff}}
 .tp{{position:absolute;right:10px;bottom:44px;z-index:3;width:34px;height:34px;border-radius:50%;background:#fff;color:#197278;display:grid;place-items:center;box-shadow:0 1px 4px rgba(31,25,25,.18);transition:opacity .3s}}.swap.show .tp{{opacity:0}}.d .tp{{display:none}}.cols .swap.show .on{{transform:scale(1.05)}}.ostrip em{{color:#fff;opacity:.7}}
-.d .cols .sec-h h2{{font-size:38px}}.d .cols .sec-h a{{margin-right:96px}}</style></head>
+.d .cols .sec-h h2{{font-size:38px}}.d .cols .sec-h a{{margin-right:96px}}</style>{FOLLOW}</head>
 <body>
 <section class="sec cols"><div class="wrap sec-h"><h2>{TITLE}</h2><a href="https://leopard-eyewear-1.kllix.net/products" target="_top">Tout voir</a></div><div class="row prow">
 {cards}
