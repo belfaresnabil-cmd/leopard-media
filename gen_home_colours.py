@@ -21,7 +21,7 @@ C = [
     ("monaco", "Black / Brown", 15, "img/m09.webp", "nw"),
     ("retro", "Black / Gold", 25, "img/r-black-gold.webp", "dc"),
     ("monaco", "Black / Black", 14, "img/m06.webp", "pop"),
-    ("retro", "Leopard / Pink", 24, "cp/retro-leopard-pink-1.webp", "dc"),
+    ("retro", "Leopard / Pink", 24, "img/r-leopard-pink.webp", "dc"),
     ("monaco", "Grey / Black", 16, "img/m02.webp", ""),
     ("monaco", "Crystal / Grey", 17, "img/m11.webp", "nw"),
     ("monaco", "Blue / Blue", 18, "img/m10.webp", "nw"),
