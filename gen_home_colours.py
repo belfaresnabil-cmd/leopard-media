@@ -9,7 +9,6 @@ TAGS = {"bs": "Best-seller", "pop": "Populaire", "dc": "−29%", "nw": "Nouveau"
 
 # (model, colour, product id, cutout, tag) in the owner's order
 C = [
-    ("retro", "Black / Blue", 20, "img/r-black-blue.webp", "bs"),
     ("monaco", "Transparent / Blue", 11, "img/m01.webp", "bs"),
     ("retro", "Green", 19, "img/r-green.webp", "dc"),
     ("monaco", "Sunset", 10, "img/m12.webp", "bs"),
@@ -17,13 +16,14 @@ C = [
     ("monaco", "Leopard / Blue", 12, "img/m05.webp", "bs"),
     ("retro", "Grey", 23, "img/r-grey.webp", "dc"),
     ("monaco", "Black / Blue", 13, "img/m03.webp", "pop"),
-    ("monaco", "Black / Brown", 15, "img/m09.webp", "nw"),
     ("retro", "Black / Gold", 25, "img/r-black-gold.webp", "dc"),
     ("monaco", "Black / Black", 14, "img/m06.webp", "pop"),
     ("retro", "Leopard / Pink", 24, "img/r-leopard-pink.webp", "dc"),
     ("monaco", "Grey / Black", 16, "img/m02.webp", ""),
     ("monaco", "Crystal / Grey", 17, "img/m11.webp", "nw"),
     ("monaco", "Blue / Blue", 18, "img/m10.webp", "nw"),
+    ("retro", "Black / Blue", 20, "img/r-black-blue.webp", "so"),
+    ("monaco", "Black / Brown", 15, "img/m09.webp", "so"),
     ("retro", "Leopard / Black", 21, "img/r-leopard-black.webp", "so"),
     ("retro", "Black / Black", 26, "img/r-black-black.webp", "so"),
     ("retro", "Ice / Blue", 27, "img/r-ice-blue.webp", "so"),
